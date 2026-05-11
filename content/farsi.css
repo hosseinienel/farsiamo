@@ -1,0 +1,69 @@
+/* =====================================================
+   Farsiamo – Persian Font & RTL Stylesheet
+   Injected into AI websites when Persian text detected
+   ===================================================== */
+
+/* --- Load Vazirmatn from bundled fonts --- */
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url(chrome-extension://__MSG_@@extension_id__/fonts/Vazirmatn-Regular.woff2) format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url(chrome-extension://__MSG_@@extension_id__/fonts/Vazirmatn-Medium.woff2) format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url(chrome-extension://__MSG_@@extension_id__/fonts/Vazirmatn-Bold.woff2) format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- BZar fallback --- */
+@font-face {
+  font-family: 'BZar';
+  src: url(chrome-extension://__MSG_@@extension_id__/fonts/BZar.woff2) format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- RTL class applied by content.js --- */
+.farsiamo-rtl {
+  direction: rtl !important;
+  text-align: right !important;
+  font-family: 'Vazirmatn', 'BZar', 'Tahoma', 'Arial', sans-serif !important;
+  line-height: 1.9 !important;
+  letter-spacing: 0 !important;
+  word-spacing: 0.05em !important;
+}
+
+/* Nested elements inside an RTL block */
+.farsiamo-rtl * {
+  font-family: inherit !important;
+}
+
+/* Code blocks inside RTL sections should remain LTR */
+.farsiamo-rtl code,
+.farsiamo-rtl pre,
+.farsiamo-rtl kbd,
+.farsiamo-rtl samp {
+  direction: ltr !important;
+  text-align: left !important;
+  font-family: 'Courier New', Courier, monospace !important;
+  unicode-bidi: embed;
+}
+
+/* Smooth transition to avoid jarring reflow */
+.farsiamo-rtl {
+  transition: font-family 0.15s ease;
+}
